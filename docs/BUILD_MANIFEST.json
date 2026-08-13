@@ -1,0 +1,34 @@
+{
+  "package": "VexarDrive_Polaris_Final_Submission",
+  "generated": "2026-08-13",
+  "source": {
+    "telemetry": "VEXAR_Fleet_Dataset_CANDIDATE_VERSION.csv",
+    "trips_reference": "Pasted markdown(3).md"
+  },
+  "validation": {
+    "telemetry_rows": 12987,
+    "trips": 450,
+    "drivers": 30,
+    "vehicles": 30,
+    "missing_cells": 0,
+    "duplicate_full_rows": 0,
+    "duplicate_trip_timestamp": 0,
+    "unknown_trip_ids": 0,
+    "driver_join_mismatches": 0,
+    "vehicle_join_mismatches": 0,
+    "trip_start_mismatches": 0,
+    "duration_span_mismatches": 0,
+    "max_speed_mismatches": 0,
+    "non_minute_gaps": 0
+  },
+  "top_driver": {
+    "Driver_ID": "D24",
+    "Driver_Risk_Score": 94.4806180386733,
+    "Risk_Level": "Risky"
+  },
+  "top_vehicle": {
+    "Vehicle_ID": "V02",
+    "Vehicle_Health_Risk_Score": 91.9786511245832,
+    "Maintenance_Flag": "Priority"
+  }
+}

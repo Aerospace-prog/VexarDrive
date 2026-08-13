@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Data
+# Uncomment the next line if the assessment rules prohibit publishing raw data:
+# data/raw/*.csv
+
+# Generated local files
+*.log

@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VexarDrive Fleet Intelligence</title>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --card: #fff;
+        --ink: #152033;
+        --muted: #667085;
+        --line: #e6eaf0;
+        --accent: #2457d6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, Arial, sans-serif;
+      }
+      .wrap {
+        max-width: 1450px;
+        margin: auto;
+        padding: 28px;
+      }
+      header {
+        padding: 20px 0 8px;
+      }
+      h1 {
+        font-size: 34px;
+        margin: 0 0 5px;
+      }
+      h2 {
+        margin: 0 0 14px;
+      }
+      .sub {
+        color: var(--muted);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin: 22px 0;
+      }
+      .card,
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 5px 18px rgba(20, 35, 60, 0.05);
+      }
+      .card {
+        padding: 18px;
+      }
+      .num {
+        font-size: 30px;
+        font-weight: 800;
+      }
+      .label {
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .panel {
+        padding: 20px;
+        margin: 16px 0;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        text-align: left;
+        white-space: nowrap;
+      }
+      th {
+        background: #f8fafc;
+        position: sticky;
+        top: 0;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: #eef2ff;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      footer {
+        padding: 20px 0 40px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      @media (max-width: 900px) {
+        .cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>VexarDrive Fleet Intelligence</h1>
+        <div class="sub">
+          Driver behaviour risk + vehicle health screening • 450 trips • 30
+          drivers • 30 vehicles • 12,987 telemetry records
+        </div>
+      </header>
+
+      <div class="cards">
+        <div class="card">
+          <div class="num">30</div>
+          <div class="label">Drivers</div>
+        </div>
+        <div class="card">
+          <div class="num">6</div>
+          <div class="label">Risky drivers</div>
+        </div>
+        <div class="card">
+          <div class="num">7</div>
+          <div class="label">Watch drivers</div>
+        </div>
+        <div class="card">
+          <div class="num">7</div>
+          <div class="label">Priority vehicles</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <div id="driverChart" style="height: 470px"></div>
+        </div>
+        <div class="panel">
+          <div id="vehicleChart" style="height: 470px"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Driver risk leaderboard</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Driver</th>
+                <th>Score</th>
+                <th>Level</th>
+                <th>High-speed</th>
+                <th>Accel</th>
+                <th>Brake</th>
+                <th>Corner</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><b>D24</b></td>
+                <td>94.5</td>
+                <td><span class="badge">Risky</span></td>
+                <td>27</td>
+                <td>20</td>
+                <td>19</td>
+                <td>19</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><b>D14</b></td>
+                <td>88.8</td>
+                <td><span class="badge">Risky</span></td>
+                <td>24</td>
+                <td>19</td>
+                <td>26</td>
+                <td>11</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><b>D23</b></td>
+                <td>85.6</td>
+                <td><span class="badge">Risky</span></td>
+                <td>26</td>
+                <td>16</td>
+                <td>23</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><b>D06</b></td>
+                <td>84.6</td>
+                <td><span class="badge">Risky</span></td>
+                <td>27</td>
+                <td>21</td>
+                <td>12</td>
+                <td>17</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><b>D03</b></td>
+                <td>82.4</td>
+                <td><span class="badge">Risky</span></td>
+                <td>16</td>
+                <td>27</td>
+                <td>18</td>
+                <td>23</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><b>D19</b></td>
+                <td>81.8</td>
+                <td><span class="badge">Risky</span></td>
+                <td>16</td>
+                <td>17</td>
+                <td>9</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><b>D12</b></td>
+                <td>62.5</td>
+                <td><span class="badge">Watch</span></td>
+                <td>8</td>
+                <td>18</td>
+                <td>10</td>
+                <td>9</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><b>D20</b></td>
+                <td>45.5</td>
+                <td><span class="badge">Watch</span></td>
+                <td>0</td>
+                <td>9</td>
+                <td>16</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><b>D01</b></td>
+                <td>43.8</td>
+                <td><span class="badge">Watch</span></td>
+                <td>1</td>
+                <td>10</td>
+                <td>11</td>
+                <td>13</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><b>D25</b></td>
+                <td>42.7</td>
+                <td><span class="badge">Watch</span></td>
+                <td>1</td>
+                <td>12</td>
+                <td>6</td>
+                <td>16</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td><b>D15</b></td>
+                <td>39.1</td>
+                <td><span class="badge">Watch</span></td>
+                <td>1</td>
+                <td>9</td>
+                <td>7</td>
+                <td>17</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td><b>D17</b></td>
+                <td>38.2</td>
+                <td><span class="badge">Watch</span></td>
+                <td>1</td>
+                <td>8</td>
+                <td>10</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td><b>D21</b></td>
+                <td>38.1</td>
+                <td><span class="badge">Watch</span></td>
+                <td>3</td>
+                <td>8</td>
+                <td>8</td>
+                <td>14</td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td><b>D13</b></td>
+                <td>35.0</td>
+                <td><span class="badge">Safe</span></td>
+                <td>2</td>
+                <td>10</td>
+                <td>8</td>
+                <td>9</td>
+              </tr>
+              <tr>
+                <td>15</td>
+                <td><b>D07</b></td>
+                <td>34.7</td>
+                <td><span class="badge">Safe</span></td>
+                <td>1</td>
+                <td>6</td>
+                <td>9</td>
+                <td>13</td>
+              </tr>
+              <tr>
+                <td>16</td>
+                <td><b>D08</b></td>
+                <td>33.8</td>
+                <td><span class="badge">Safe</span></td>
+                <td>1</td>
+                <td>6</td>
+                <td>12</td>
+                <td>10</td>
+              </tr>
+              <tr>
+                <td>17</td>
+                <td><b>D04</b></td>
+                <td>31.7</td>
+                <td><span class="badge">Safe</span></td>
+                <td>3</td>
+                <td>6</td>
+                <td>4</td>
+                <td>14</td>
+              </tr>
+              <tr>
+                <td>18</td>
+                <td><b>D27</b></td>
+                <td>29.6</td>
+                <td><span class="badge">Safe</span></td>
+                <td>1</td>
+                <td>9</td>
+                <td>3</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td>19</td>
+                <td><b>D10</b></td>
+                <td>27.7</td>
+                <td><span class="badge">Safe</span></td>
+                <td>3</td>
+                <td>11</td>
+                <td>6</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td>20</td>
+                <td><b>D30</b></td>
+                <td>25.5</td>
+                <td><span class="badge">Safe</span></td>
+                <td>2</td>
+                <td>10</td>
+                <td>6</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td>21</td>
+                <td><b>D16</b></td>
+                <td>19.6</td>
+                <td><span class="badge">Safe</span></td>
+                <td>0</td>
+                <td>3</td>
+                <td>5</td>
+                <td>8</td>
+              </tr>
+              <tr>
+                <td>22</td>
+                <td><b>D02</b></td>
+                <td>19.3</td>
+                <td><span class="badge">Safe</span></td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td>23</td>
+                <td><b>D18</b></td>
+                <td>14.0</td>
+                <td><span class="badge">Safe</span></td>
+                <td>0</td>
+                <td>2</td>
+                <td>3</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td>24</td>
+                <td><b>D26</b></td>
+                <td>13.6</td>
+                <td><span class="badge">Safe</span></td>
+                <td>0</td>
+                <td>2</td>
+                <td>2</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td>25</td>
+                <td><b>D22</b></td>
+                <td>13.2</td>
+                <td><span class="badge">Safe</span></td>
+                <td>0</td>
+                <td>2</td>
+                <td>5</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>26</td>
+                <td><b>D05</b></td>
+                <td>12.3</td>
+                <td><span class="badge">Safe</span></td>
+                <td>0</td>
+                <td>1</td>
+                <td>2</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td>27</td>
+                <td><b>D09</b></td>
+                <td>11.3</td>
+                <td><span class="badge">Safe</span></td>
+                <td>0</td>
+                <td>4</td>
+                <td>3</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td>28</td>
+                <td><b>D28</b></td>
+                <td>10.4</td>
+                <td><span class="badge">Safe</span></td>
+                <td>0</td>
+                <td>0</td>
+                <td>3</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>29</td>
+                <td><b>D29</b></td>
+                <td>9.8</td>
+                <td><span class="badge">Safe</span></td>
+                <td>0</td>
+                <td>2</td>
+                <td>3</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td>30</td>
+                <td><b>D11</b></td>
+                <td>6.2</td>
+                <td><span class="badge">Safe</span></td>
+                <td>0</td>
+                <td>1</td>
+                <td>1</td>
+                <td>2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Vehicle health screening</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Vehicle</th>
+                <th>Score</th>
+                <th>Flag</th>
+                <th>Vertical anomaly</th>
+                <th>Yaw anomaly</th>
+                <th>Primary signal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><b>V02</b></td>
+                <td>92.0</td>
+                <td><span class="badge">Priority</span></td>
+                <td>9.4%</td>
+                <td>2.3%</td>
+                <td>
+                  vertical acceleration anomaly; elevated yaw-rate signature
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><b>V23</b></td>
+                <td>90.7</td>
+                <td><span class="badge">Priority</span></td>
+                <td>2.6%</td>
+                <td>2.8%</td>
+                <td>
+                  vertical acceleration anomaly; elevated yaw-rate signature
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><b>V19</b></td>
+                <td>89.6</td>
+                <td><span class="badge">Priority</span></td>
+                <td>3.1%</td>
+                <td>2.2%</td>
+                <td>vertical acceleration anomaly</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><b>V13</b></td>
+                <td>80.8</td>
+                <td><span class="badge">Priority</span></td>
+                <td>2.5%</td>
+                <td>1.7%</td>
+                <td>vertical acceleration anomaly</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><b>V25</b></td>
+                <td>78.7</td>
+                <td><span class="badge">Priority</span></td>
+                <td>2.5%</td>
+                <td>1.5%</td>
+                <td>vertical acceleration anomaly</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><b>V15</b></td>
+                <td>76.1</td>
+                <td><span class="badge">Priority</span></td>
+                <td>2.0%</td>
+                <td>2.2%</td>
+                <td>vertical acceleration anomaly</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><b>V01</b></td>
+                <td>75.9</td>
+                <td><span class="badge">Priority</span></td>
+                <td>1.8%</td>
+                <td>2.6%</td>
+                <td>
+                  vertical acceleration anomaly; elevated yaw-rate signature
+                </td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><b>V10</b></td>
+                <td>64.5</td>
+                <td><span class="badge">Watch</span></td>
+                <td>1.7%</td>
+                <td>1.5%</td>
+                <td>vertical acceleration anomaly</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><b>V26</b></td>
+                <td>58.8</td>
+                <td><span class="badge">Watch</span></td>
+                <td>1.7%</td>
+                <td>0.8%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><b>V12</b></td>
+                <td>58.6</td>
+                <td><span class="badge">Watch</span></td>
+                <td>0.6%</td>
+                <td>3.1%</td>
+                <td>elevated yaw-rate signature</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td><b>V24</b></td>
+                <td>57.2</td>
+                <td><span class="badge">Watch</span></td>
+                <td>1.5%</td>
+                <td>1.2%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td><b>V14</b></td>
+                <td>53.2</td>
+                <td><span class="badge">Watch</span></td>
+                <td>0.5%</td>
+                <td>3.5%</td>
+                <td>elevated yaw-rate signature</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td><b>V27</b></td>
+                <td>50.2</td>
+                <td><span class="badge">Watch</span></td>
+                <td>1.2%</td>
+                <td>1.4%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td><b>V28</b></td>
+                <td>49.1</td>
+                <td><span class="badge">Watch</span></td>
+                <td>1.2%</td>
+                <td>1.0%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>15</td>
+                <td><b>V20</b></td>
+                <td>47.2</td>
+                <td><span class="badge">Watch</span></td>
+                <td>0.3%</td>
+                <td>2.9%</td>
+                <td>elevated yaw-rate signature</td>
+              </tr>
+              <tr>
+                <td>16</td>
+                <td><b>V05</b></td>
+                <td>45.5</td>
+                <td><span class="badge">Watch</span></td>
+                <td>1.3%</td>
+                <td>0.6%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>17</td>
+                <td><b>V04</b></td>
+                <td>45.5</td>
+                <td><span class="badge">Watch</span></td>
+                <td>0.4%</td>
+                <td>2.4%</td>
+                <td>elevated yaw-rate signature</td>
+              </tr>
+              <tr>
+                <td>18</td>
+                <td><b>V06</b></td>
+                <td>44.2</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.0%</td>
+                <td>3.2%</td>
+                <td>elevated yaw-rate signature</td>
+              </tr>
+              <tr>
+                <td>19</td>
+                <td><b>V30</b></td>
+                <td>41.8</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.8%</td>
+                <td>1.3%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>20</td>
+                <td><b>V08</b></td>
+                <td>41.6</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.7%</td>
+                <td>1.4%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>21</td>
+                <td><b>V17</b></td>
+                <td>41.4</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.5%</td>
+                <td>1.7%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>22</td>
+                <td><b>V18</b></td>
+                <td>37.9</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.8%</td>
+                <td>0.8%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>23</td>
+                <td><b>V16</b></td>
+                <td>37.6</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.7%</td>
+                <td>0.5%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>24</td>
+                <td><b>V29</b></td>
+                <td>36.3</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.7%</td>
+                <td>0.7%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>25</td>
+                <td><b>V07</b></td>
+                <td>35.2</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.5%</td>
+                <td>1.2%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>26</td>
+                <td><b>V21</b></td>
+                <td>34.7</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.2%</td>
+                <td>1.5%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>27</td>
+                <td><b>V22</b></td>
+                <td>34.7</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.7%</td>
+                <td>0.4%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>28</td>
+                <td><b>V11</b></td>
+                <td>32.1</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.6%</td>
+                <td>0.6%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>29</td>
+                <td><b>V03</b></td>
+                <td>31.1</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.2%</td>
+                <td>1.2%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+              <tr>
+                <td>30</td>
+                <td><b>V09</b></td>
+                <td>30.7</td>
+                <td><span class="badge">Normal</span></td>
+                <td>0.7%</td>
+                <td>0.2%</td>
+                <td>no dominant persistent anomaly</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Methodology & limitations</h2>
+        <p class="note">
+          <b>Driver behaviour:</b> high-speed exposure = Speed &gt; 50 km/h;
+          harsh acceleration = Accel_X &gt; +0.50 g; harsh braking = Accel_X
+          &lt; −0.50 g; harsh cornering = |Accel_Y| &gt; 0.30 g. Event rates are
+          per 100 telemetry minutes. Components are capped at the fleet 95th
+          percentile and weighted 30/20/25/25%.
+        </p>
+        <p class="note">
+          <b>Vehicle health:</b> clear driver-event rows are removed before
+          screening. The health score combines vertical acceleration deviation
+          |Accel_Z−1g| &gt; 0.15g, abnormal yaw rate |Gyro_Z| &gt; 15 dps, and
+          their tail severity. This is a maintenance triage signal, not a
+          mechanical-failure diagnosis.
+        </p>
+        <p class="note">
+          <b>Interpretation:</b> thresholds are analytical assumptions for this
+          assessment. Legal speed limits, road class, weather, traffic, service
+          history, odometer and fault codes are not present in the supplied
+          source, so the scores should not be treated as legal, insurance or
+          confirmed mechanical-risk probabilities.
+        </p>
+      </div>
+
+      <footer>
+        Generated for the VexarDrive × Polaris Data Scientist Intern assessment.
+        See the technical report and README for reproducibility details.
+      </footer>
+    </div>
+    <script>
+      const drivers = [
+        {
+          Driver_ID: "D24",
+          Driver_Risk_Score: 94.4806180386733,
+          Risk_Level: "Risky",
+          high_speed_events: 27,
+          harsh_accel_events: 20,
+          harsh_brake_events: 19,
+          harsh_corner_events: 19,
+        },
+        {
+          Driver_ID: "D14",
+          Driver_Risk_Score: 88.83396178155375,
+          Risk_Level: "Risky",
+          high_speed_events: 24,
+          harsh_accel_events: 19,
+          harsh_brake_events: 26,
+          harsh_corner_events: 11,
+        },
+        {
+          Driver_ID: "D23",
+          Driver_Risk_Score: 85.58040349412697,
+          Risk_Level: "Risky",
+          high_speed_events: 26,
+          harsh_accel_events: 16,
+          harsh_brake_events: 23,
+          harsh_corner_events: 12,
+        },
+        {
+          Driver_ID: "D06",
+          Driver_Risk_Score: 84.61946400600144,
+          Risk_Level: "Risky",
+          high_speed_events: 27,
+          harsh_accel_events: 21,
+          harsh_brake_events: 12,
+          harsh_corner_events: 17,
+        },
+        {
+          Driver_ID: "D03",
+          Driver_Risk_Score: 82.43330179169102,
+          Risk_Level: "Risky",
+          high_speed_events: 16,
+          harsh_accel_events: 27,
+          harsh_brake_events: 18,
+          harsh_corner_events: 23,
+        },
+        {
+          Driver_ID: "D19",
+          Driver_Risk_Score: 81.79425475735964,
+          Risk_Level: "Risky",
+          high_speed_events: 16,
+          harsh_accel_events: 17,
+          harsh_brake_events: 9,
+          harsh_corner_events: 12,
+        },
+        {
+          Driver_ID: "D12",
+          Driver_Risk_Score: 62.46114687225233,
+          Risk_Level: "Watch",
+          high_speed_events: 8,
+          harsh_accel_events: 18,
+          harsh_brake_events: 10,
+          harsh_corner_events: 9,
+        },
+        {
+          Driver_ID: "D20",
+          Driver_Risk_Score: 45.47256421435825,
+          Risk_Level: "Watch",
+          high_speed_events: 0,
+          harsh_accel_events: 9,
+          harsh_brake_events: 16,
+          harsh_corner_events: 8,
+        },
+        {
+          Driver_ID: "D01",
+          Driver_Risk_Score: 43.834687937545134,
+          Risk_Level: "Watch",
+          high_speed_events: 1,
+          harsh_accel_events: 10,
+          harsh_brake_events: 11,
+          harsh_corner_events: 13,
+        },
+        {
+          Driver_ID: "D25",
+          Driver_Risk_Score: 42.71361954336569,
+          Risk_Level: "Watch",
+          high_speed_events: 1,
+          harsh_accel_events: 12,
+          harsh_brake_events: 6,
+          harsh_corner_events: 16,
+        },
+        {
+          Driver_ID: "D15",
+          Driver_Risk_Score: 39.10316999615301,
+          Risk_Level: "Watch",
+          high_speed_events: 1,
+          harsh_accel_events: 9,
+          harsh_brake_events: 7,
+          harsh_corner_events: 17,
+        },
+        {
+          Driver_ID: "D17",
+          Driver_Risk_Score: 38.23004580464434,
+          Risk_Level: "Watch",
+          high_speed_events: 1,
+          harsh_accel_events: 8,
+          harsh_brake_events: 10,
+          harsh_corner_events: 12,
+        },
+        {
+          Driver_ID: "D21",
+          Driver_Risk_Score: 38.134770359983506,
+          Risk_Level: "Watch",
+          high_speed_events: 3,
+          harsh_accel_events: 8,
+          harsh_brake_events: 8,
+          harsh_corner_events: 14,
+        },
+        {
+          Driver_ID: "D13",
+          Driver_Risk_Score: 34.98163069625951,
+          Risk_Level: "Safe",
+          high_speed_events: 2,
+          harsh_accel_events: 10,
+          harsh_brake_events: 8,
+          harsh_corner_events: 9,
+        },
+        {
+          Driver_ID: "D07",
+          Driver_Risk_Score: 34.74087110117613,
+          Risk_Level: "Safe",
+          high_speed_events: 1,
+          harsh_accel_events: 6,
+          harsh_brake_events: 9,
+          harsh_corner_events: 13,
+        },
+        {
+          Driver_ID: "D08",
+          Driver_Risk_Score: 33.780044214340265,
+          Risk_Level: "Safe",
+          high_speed_events: 1,
+          harsh_accel_events: 6,
+          harsh_brake_events: 12,
+          harsh_corner_events: 10,
+        },
+        {
+          Driver_ID: "D04",
+          Driver_Risk_Score: 31.700142515092146,
+          Risk_Level: "Safe",
+          high_speed_events: 3,
+          harsh_accel_events: 6,
+          harsh_brake_events: 4,
+          harsh_corner_events: 14,
+        },
+        {
+          Driver_ID: "D27",
+          Driver_Risk_Score: 29.601082182499475,
+          Risk_Level: "Safe",
+          high_speed_events: 1,
+          harsh_accel_events: 9,
+          harsh_brake_events: 3,
+          harsh_corner_events: 8,
+        },
+        {
+          Driver_ID: "D10",
+          Driver_Risk_Score: 27.682347127842377,
+          Risk_Level: "Safe",
+          high_speed_events: 3,
+          harsh_accel_events: 11,
+          harsh_brake_events: 6,
+          harsh_corner_events: 6,
+        },
+        {
+          Driver_ID: "D30",
+          Driver_Risk_Score: 25.50105951542539,
+          Risk_Level: "Safe",
+          high_speed_events: 2,
+          harsh_accel_events: 10,
+          harsh_brake_events: 6,
+          harsh_corner_events: 6,
+        },
+        {
+          Driver_ID: "D16",
+          Driver_Risk_Score: 19.58519043727427,
+          Risk_Level: "Safe",
+          high_speed_events: 0,
+          harsh_accel_events: 3,
+          harsh_brake_events: 5,
+          harsh_corner_events: 8,
+        },
+        {
+          Driver_ID: "D02",
+          Driver_Risk_Score: 19.319316297770825,
+          Risk_Level: "Safe",
+          high_speed_events: 3,
+          harsh_accel_events: 4,
+          harsh_brake_events: 5,
+          harsh_corner_events: 3,
+        },
+        {
+          Driver_ID: "D18",
+          Driver_Risk_Score: 14.003298358192792,
+          Risk_Level: "Safe",
+          high_speed_events: 0,
+          harsh_accel_events: 2,
+          harsh_brake_events: 3,
+          harsh_corner_events: 5,
+        },
+        {
+          Driver_ID: "D26",
+          Driver_Risk_Score: 13.61395375870498,
+          Risk_Level: "Safe",
+          high_speed_events: 0,
+          harsh_accel_events: 2,
+          harsh_brake_events: 2,
+          harsh_corner_events: 6,
+        },
+        {
+          Driver_ID: "D22",
+          Driver_Risk_Score: 13.17587732890814,
+          Risk_Level: "Safe",
+          high_speed_events: 0,
+          harsh_accel_events: 2,
+          harsh_brake_events: 5,
+          harsh_corner_events: 4,
+        },
+        {
+          Driver_ID: "D05",
+          Driver_Risk_Score: 12.333259779761782,
+          Risk_Level: "Safe",
+          high_speed_events: 0,
+          harsh_accel_events: 1,
+          harsh_brake_events: 2,
+          harsh_corner_events: 7,
+        },
+        {
+          Driver_ID: "D09",
+          Driver_Risk_Score: 11.316826082773186,
+          Risk_Level: "Safe",
+          high_speed_events: 0,
+          harsh_accel_events: 4,
+          harsh_brake_events: 3,
+          harsh_corner_events: 2,
+        },
+        {
+          Driver_ID: "D28",
+          Driver_Risk_Score: 10.412068528406621,
+          Risk_Level: "Safe",
+          high_speed_events: 0,
+          harsh_accel_events: 0,
+          harsh_brake_events: 3,
+          harsh_corner_events: 4,
+        },
+        {
+          Driver_ID: "D29",
+          Driver_Risk_Score: 9.78087165174302,
+          Risk_Level: "Safe",
+          high_speed_events: 0,
+          harsh_accel_events: 2,
+          harsh_brake_events: 3,
+          harsh_corner_events: 3,
+        },
+        {
+          Driver_ID: "D11",
+          Driver_Risk_Score: 6.198981164832892,
+          Risk_Level: "Safe",
+          high_speed_events: 0,
+          harsh_accel_events: 1,
+          harsh_brake_events: 1,
+          harsh_corner_events: 2,
+        },
+      ];
+      const vehicles = [
+        {
+          Vehicle_ID: "V02",
+          Vehicle_Health_Risk_Score: 91.9786511245832,
+          Maintenance_Flag: "Priority",
+          vertical_anomaly_rate: 0.0936768149882904,
+          yaw_anomaly_rate: 0.0234192037470726,
+          Primary_Signal:
+            "vertical acceleration anomaly; elevated yaw-rate signature",
+        },
+        {
+          Vehicle_ID: "V23",
+          Vehicle_Health_Risk_Score: 90.72817442032122,
+          Maintenance_Flag: "Priority",
+          vertical_anomaly_rate: 0.02553191489361702,
+          yaw_anomaly_rate: 0.027659574468085105,
+          Primary_Signal:
+            "vertical acceleration anomaly; elevated yaw-rate signature",
+        },
+        {
+          Vehicle_ID: "V19",
+          Vehicle_Health_Risk_Score: 89.57473393289354,
+          Maintenance_Flag: "Priority",
+          vertical_anomaly_rate: 0.03115264797507788,
+          yaw_anomaly_rate: 0.021806853582554516,
+          Primary_Signal: "vertical acceleration anomaly",
+        },
+        {
+          Vehicle_ID: "V13",
+          Vehicle_Health_Risk_Score: 80.841468761823,
+          Maintenance_Flag: "Priority",
+          vertical_anomaly_rate: 0.024875621890547265,
+          yaw_anomaly_rate: 0.017412935323383085,
+          Primary_Signal: "vertical acceleration anomaly",
+        },
+        {
+          Vehicle_ID: "V25",
+          Vehicle_Health_Risk_Score: 78.65345914311565,
+          Maintenance_Flag: "Priority",
+          vertical_anomaly_rate: 0.024752475247524754,
+          yaw_anomaly_rate: 0.01485148514851485,
+          Primary_Signal: "vertical acceleration anomaly",
+        },
+        {
+          Vehicle_ID: "V15",
+          Vehicle_Health_Risk_Score: 76.10650006076231,
+          Maintenance_Flag: "Priority",
+          vertical_anomaly_rate: 0.020179372197309416,
+          yaw_anomaly_rate: 0.02242152466367713,
+          Primary_Signal: "vertical acceleration anomaly",
+        },
+        {
+          Vehicle_ID: "V01",
+          Vehicle_Health_Risk_Score: 75.88405664984145,
+          Maintenance_Flag: "Priority",
+          vertical_anomaly_rate: 0.017857142857142856,
+          yaw_anomaly_rate: 0.025510204081632654,
+          Primary_Signal:
+            "vertical acceleration anomaly; elevated yaw-rate signature",
+        },
+        {
+          Vehicle_ID: "V10",
+          Vehicle_Health_Risk_Score: 64.53750593555442,
+          Maintenance_Flag: "Watch",
+          vertical_anomaly_rate: 0.017391304347826087,
+          yaw_anomaly_rate: 0.015217391304347827,
+          Primary_Signal: "vertical acceleration anomaly",
+        },
+        {
+          Vehicle_ID: "V26",
+          Vehicle_Health_Risk_Score: 58.812524942735955,
+          Maintenance_Flag: "Watch",
+          vertical_anomaly_rate: 0.016853932584269662,
+          yaw_anomaly_rate: 0.008426966292134831,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V12",
+          Vehicle_Health_Risk_Score: 58.60679331685669,
+          Maintenance_Flag: "Watch",
+          vertical_anomaly_rate: 0.00625,
+          yaw_anomaly_rate: 0.03125,
+          Primary_Signal: "elevated yaw-rate signature",
+        },
+        {
+          Vehicle_ID: "V24",
+          Vehicle_Health_Risk_Score: 57.182232614134584,
+          Maintenance_Flag: "Watch",
+          vertical_anomaly_rate: 0.014534883720930232,
+          yaw_anomaly_rate: 0.011627906976744186,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V14",
+          Vehicle_Health_Risk_Score: 53.24943215085515,
+          Maintenance_Flag: "Watch",
+          vertical_anomaly_rate: 0.005405405405405406,
+          yaw_anomaly_rate: 0.03513513513513514,
+          Primary_Signal: "elevated yaw-rate signature",
+        },
+        {
+          Vehicle_ID: "V27",
+          Vehicle_Health_Risk_Score: 50.18510428616787,
+          Maintenance_Flag: "Watch",
+          vertical_anomaly_rate: 0.011594202898550725,
+          yaw_anomaly_rate: 0.014492753623188406,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V28",
+          Vehicle_Health_Risk_Score: 49.083480100234375,
+          Maintenance_Flag: "Watch",
+          vertical_anomaly_rate: 0.011961722488038277,
+          yaw_anomaly_rate: 0.009569377990430622,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V20",
+          Vehicle_Health_Risk_Score: 47.171859987581755,
+          Maintenance_Flag: "Watch",
+          vertical_anomaly_rate: 0.0028735632183908046,
+          yaw_anomaly_rate: 0.028735632183908046,
+          Primary_Signal: "elevated yaw-rate signature",
+        },
+        {
+          Vehicle_ID: "V05",
+          Vehicle_Health_Risk_Score: 45.49092305695454,
+          Maintenance_Flag: "Watch",
+          vertical_anomaly_rate: 0.012711864406779662,
+          yaw_anomaly_rate: 0.006355932203389831,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V04",
+          Vehicle_Health_Risk_Score: 45.47266815870953,
+          Maintenance_Flag: "Watch",
+          vertical_anomaly_rate: 0.004454342984409799,
+          yaw_anomaly_rate: 0.024498886414253896,
+          Primary_Signal: "elevated yaw-rate signature",
+        },
+        {
+          Vehicle_ID: "V06",
+          Vehicle_Health_Risk_Score: 44.24302033464473,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.0,
+          yaw_anomaly_rate: 0.032036613272311214,
+          Primary_Signal: "elevated yaw-rate signature",
+        },
+        {
+          Vehicle_ID: "V30",
+          Vehicle_Health_Risk_Score: 41.81748984532671,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.007712082262210797,
+          yaw_anomaly_rate: 0.012853470437017995,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V08",
+          Vehicle_Health_Risk_Score: 41.59816228418691,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.006864988558352402,
+          yaw_anomaly_rate: 0.013729977116704805,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V17",
+          Vehicle_Health_Risk_Score: 41.40888182681448,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.004914004914004914,
+          yaw_anomaly_rate: 0.0171990171990172,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V18",
+          Vehicle_Health_Risk_Score: 37.886054004073145,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.007692307692307693,
+          yaw_anomaly_rate: 0.007692307692307693,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V16",
+          Vehicle_Health_Risk_Score: 37.554800961921785,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.006772009029345372,
+          yaw_anomaly_rate: 0.004514672686230248,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V29",
+          Vehicle_Health_Risk_Score: 36.25537662661054,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.006968641114982578,
+          yaw_anomaly_rate: 0.006968641114982578,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V07",
+          Vehicle_Health_Risk_Score: 35.22409884783987,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.004618937644341801,
+          yaw_anomaly_rate: 0.011547344110854504,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V21",
+          Vehicle_Health_Risk_Score: 34.69416554990065,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.0025,
+          yaw_anomaly_rate: 0.015,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V22",
+          Vehicle_Health_Risk_Score: 34.671552743881236,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.006711409395973154,
+          yaw_anomaly_rate: 0.0044742729306487695,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V11",
+          Vehicle_Health_Risk_Score: 32.054371967357454,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.0056657223796034,
+          yaw_anomaly_rate: 0.0056657223796034,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V03",
+          Vehicle_Health_Risk_Score: 31.0863216757175,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.002352941176470588,
+          yaw_anomaly_rate: 0.011764705882352941,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+        {
+          Vehicle_ID: "V09",
+          Vehicle_Health_Risk_Score: 30.674568832157384,
+          Maintenance_Flag: "Normal",
+          vertical_anomaly_rate: 0.006928406466512702,
+          yaw_anomaly_rate: 0.0023094688221709007,
+          Primary_Signal: "no dominant persistent anomaly",
+        },
+      ];
+      Plotly.newPlot(
+        "driverChart",
+        [
+          {
+            x: drivers.map((x) => x.Driver_ID),
+            y: drivers.map((x) => x.Driver_Risk_Score),
+            type: "bar",
+          },
+        ],
+        {
+          title: "Top driver risk scores",
+          yaxis: { range: [0, 100], title: "Score" },
+          margin: { t: 55, b: 60, l: 55, r: 20 },
+        },
+        { responsive: true, displaylogo: false },
+      );
+      Plotly.newPlot(
+        "vehicleChart",
+        [
+          {
+            x: vehicles.map((x) => x.Vehicle_ID),
+            y: vehicles.map((x) => x.Vehicle_Health_Risk_Score),
+            type: "bar",
+          },
+        ],
+        {
+          title: "Top vehicle health scores",
+          yaxis: { range: [0, 100], title: "Score" },
+          margin: { t: 55, b: 60, l: 55, r: 20 },
+        },
+        { responsive: true, displaylogo: false },
+      );
+    </script>
+  </body>
+</html>
